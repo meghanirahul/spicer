@@ -1,0 +1,119 @@
+
+  
+{% assign menu_content_type = block.settings.menu_style | default: 'featured_products' %}
+{% if block.settings.menu_type == 'tab' %}
+  {% assign menu_vertical_navigation = true %}
+{% else %}
+  {% assign menu_vertical_navigation = false %}
+{% endif %}
+
+{% comment %} {% capture collections_mega_menu %}
+ {% content_for 'block', type: '_collections-mega-menu', id: 'promo_cards_collections', variant: 'navigation_bar', transparent: transparent, menu_vertical_navigation: menu_vertical_navigation %} 
+{% endcapture %}
+
+{% capture products_mega_menu %}
+  {% content_for 'block', type: '_products-mega-menu', id: 'promo_cards_products', variant: 'navigation_bar', transparent: transparent , menu_vertical_navigation: menu_vertical_navigation%} 
+ {% endcapture %} {% endcomment %}
+
+{% comment %} {% capture content_for_blocks %}
+  {% content_for 'blocks' %}
+{% endcapture %} {% endcomment %}
+
+<div class="mega-menu section section--full-width-margin section--{{ section.settings.section_width }}" data-parent-link="{{block.settings.menu}}">
+  <div
+    class="mega-menu__grid"
+    data-menu-grid-id-global="MegaMenuList-{{block.settings.menu.links.size}}-{{ block.settings.menu }}"
+  > 
+    {% content_for 'blocks' %}
+  </div>
+</div>
+
+{% style %}
+  [data-menu-grid-id-global="MegaMenuList-{{block.settings.menu.links.size}}-{{ block.settings.menu }}"] {
+    --menu-columns-desktop: {{block.settings.dropdwon_split_columns}};
+    --menu-columns-tablet: 3;
+  }
+  [slot="overflow"]  [data-menu-grid-id-global="MegaMenuList-{{block.settings.menu.links.size}}-{{ block.settings.menu }}"]{
+    --menu-columns-tablet: 1;
+  }
+{% endstyle %}
+
+{% comment %} 
+  {% render 'mega-menu',
+    parent_link: {{block.settings.menu}},
+    id: id_list,
+    menu_content_type: block.settings.menu_style,
+    content_aspect_ratio: content_aspect_ratio,
+    image_border_radius: image_border_radius,
+    blocks: content_for_blocks,
+    target_link_title: block.settings.target_link_title,
+    collections_mega_menu: collections_mega_menu,
+    products_mega_menu: products_mega_menu,
+    promo_card_number: block.settings.promo_card_number,
+    menu_width: block.settings.menu_width,
+    dropdwon_split_columns: block.settings.dropdwon_split_columns
+
+  %} {% endcomment %}
+  {% schema %}
+{
+  "name": "Desktop Mega Menu",
+  "tag": null,
+  "settings": [
+    {
+      "type": "header",
+      "content": "Menu Settings"
+    },
+    {
+      "type": "select",
+      "id": "dropdwon_split_columns",
+      "label": "Dropdwon split columns",
+      "info": "This will split the dropdown into the number of columns you select",
+      "options": [
+        {
+          "value": "1",
+          "label": "1 column"
+        },
+        {
+          "value": "2",
+          "label": "2 columns"
+        },
+        {
+          "value": "3",
+          "label": "3 columns"
+        },
+        {
+          "value": "4",
+          "label": "4 columns"
+        }, {
+          "value": "5",
+          "label": "5 columns"
+        },
+        {
+          "value": "6",
+          "label": "6 columns"
+        },
+      ],
+      "default": "5"
+    },
+   
+    {
+      "type": "link_list",
+      "id": "menu",
+      "label": "Navigation menu"
+    },
+    {
+      "type": "text",
+      "id": "target_link_title",
+      "label": "Target menu link title",
+      "info": "Enter the exact name of the menu link where you want to show this mega menu (e.g., 'Bed Bases')"
+    }
+   
+  ],
+  "blocks": [{ "type": "@theme" }],
+  "presets": [
+    {
+      "name": "Desktop Mega Menu"
+    }
+  ]
+}
+{% endschema %}
